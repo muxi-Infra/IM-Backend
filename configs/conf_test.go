@@ -37,10 +37,12 @@ cache:
 	if err != nil {
 		t.Error(err)
 	}
-	t.Log(ac)
-	t.Log(mocknf)
-	if mocknf.addr != "123567" {
-		t.Error("not match")
+	if ac.Cache.Addr != "32131" {
+		t.Fatalf("cache addr = %q, want 32131", ac.Cache.Addr)
+	}
+	ac.notify()
+	if mocknf.addr != "32131" {
+		t.Errorf("notified cache addr = %q, want 32131", mocknf.addr)
 	}
 
 }
