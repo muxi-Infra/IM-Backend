@@ -19,7 +19,7 @@
 [参考配置](./configs/app_conf.yaml)在此
 
 #### 1.3 启动
-在创建获运行容器前，请修改并确认好连接nacos的配置，[参考配置](./configs/config-example.yaml)在此，确认好docker-compose的挂载目录后正常启动即可
+在创建获运行容器前，请修改并确认好连接nacos的配置，[参考配置](./configs/config-example.yaml)在此，确认好docker-compose的挂载目录后正常启动即可。当 Nacos 开启认证时，请在挂载的配置中填写 `username` 和 `password`（不提交真实凭据）；SDK v2 还要求客户端可达 Nacos 服务端口及对应 gRPC 端口（默认 8848/9848）。
 
 ### 2.本地
 

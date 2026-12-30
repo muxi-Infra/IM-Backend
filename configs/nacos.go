@@ -16,6 +16,8 @@ type NacosConfig struct {
 	Namespaceid string `yaml:"namespaceid"`
 	Group       string `yaml:"group"`
 	DataId      string `yaml:"dataid"`
+	Username    string `yaml:"username,omitempty"`
+	Password    string `yaml:"password,omitempty"`
 }
 
 func NewNacosConfig(path string) NacosConfig {
@@ -43,6 +45,8 @@ func NewNacosClient(nc NacosConfig) *NacosClient {
 	cc := constant.ClientConfig{
 		NamespaceId:         nc.Namespaceid, // 如果需要支持多namespace，我们可以场景多个client,它们有不同的NamespaceId。当namespace是public时，此处填空字符串。
 		TimeoutMs:           5000,
+		Username:            nc.Username,
+		Password:            nc.Password,
 		NotLoadCacheAtStart: true,
 		LogDir:              "tmp/log",
 		CacheDir:            "tmp/cache",
